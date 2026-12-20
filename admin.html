@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم | أكاديمية عثمان</title>
+<style>
+:root{--paper:#f3f6f8;--ink:#16243a;--muted:#52627a;--signal:#0b6e99;--card:#fff;--line:#b9c8d4;--bad:#b3261e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#0f1a28;--ink:#e6eef6;--muted:#9fb2c6;--signal:#58b8e6;--card:#15243a;--line:#2f4660;--bad:#ff8f86;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+h1{margin:0 0 4px;font-size:1.5rem}h2{font-size:1.2rem;margin:26px 0 10px;border-inline-start:6px solid var(--signal);padding-inline-start:10px}
+.hint,.muted{color:var(--muted);font-size:.92rem;margin:4px 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;border:2px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);padding:7px 14px;cursor:pointer}
+button.main{background:var(--signal);color:#fff;font-weight:700}
+button.del{color:var(--bad);border-color:var(--bad);margin-top:8px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+label{display:block;margin:10px 0 0;font-weight:700;font-size:.95rem}
+input[type=text],input,textarea{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);margin-top:4px;font-weight:400}
+input[type=radio]{width:auto;margin:0 0 0 8px;accent-color:var(--signal)}
+details.c{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:10px 14px;margin-bottom:14px}
+details.c>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.q{border:2px solid var(--line);border-radius:4px;padding:10px 12px;margin:12px 0}
+.opt{display:flex;align-items:center;margin-top:6px}
+.opt input[type=text]{margin:0}
+.opt input:not([type=radio]){margin:0}
+#st{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>لوحة تحكم أكاديمية عثمان</h1>
+ <p class="hint">عدّل الكورسات والكويزات هنا، ثم نزّل ملف <b>courses.json</b> وارفعه إلى استضافتك مكان الملف القديم. تظهر التعديلات في الموقع بعد الرفع مباشرة.</p>
+ <div class="bar">
+  <button class="main" id="dl">تنزيل courses.json</button>
+  <button id="imp">استيراد ملف</button>
+  <button id="reload">تحميل النسخة المنشورة</button>
+  <span id="st"></span>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+ </div>
+
+ <h2>إعدادات الموقع</h2>
+ <div id="site"></div>
+
+ <h2>الكورسات</h2>
+ <div id="courses"></div>
+ <button class="main" id="addc">إضافة كورس</button>
+ <p class="muted">المسودة تُحفظ تلقائياً في هذا المتصفح فقط. لا يتغير الموقع المنشور إلا بعد رفع الملف.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let S={site:{name:"",title:"",description:"",baseUrl:"",telegram:""},courses:[]};
+
+function save(){
+ try{localStorage.setItem("courses-draft",JSON.stringify(S));$("#st").textContent="تم حفظ المسودة";}
+ catch(e){$("#st").textContent="تعذر حفظ المسودة في المتصفح";}
+}
+function el(t,a={},...k){
+ const e=document.createElement(t);
+ for(const[n,v]of Object.entries(a)){if(n==="class")e.className=v;else e[n]=v;}
+ k.flat().forEach(c=>e.append(c));return e;
+}
+function field(label,obj,key,tag="input",extra={}){
+ const i=el(tag,{value:obj[key]||"",oninput:()=>{obj[key]=i.value;save();},...extra});
+ return el("label",{},label,i);
+}
+function qBlock(c,qi){
+ const q=c.quiz[qi];
+ const opts=q.o.map((t,k)=>{
+  const r=el("input",{type:"radio",name:"a-"+c.id+"-"+qi,checked:q.a===k,onchange:()=>{q.a=k;save();},title:"الإجابة الصحيحة"});
+  const i=el("input",{value:t,placeholder:"الخيار "+(k+1),oninput:()=>{q.o[k]=i.value;save();}});
+  return el("div",{class:"opt"},r,i);
+ });
+ return el("div",{class:"q"},
+  field("نص السؤال "+(qi+1),q,"q"),
+  el("p",{class:"hint"},"اختر بالدائرة الخيار الصحيح"),
+  opts,
+  field("تفسير الإجابة",q,"e"),
+  el("button",{class:"del",onclick:()=>{c.quiz.splice(qi,1);save();render();}},"حذف السؤال"));
+}
+function cBlock(c,ci){
+ const lessons=el("textarea",{rows:4,value:(c.lessons||[]).join("\n"),oninput:()=>{c.lessons=lessons.value.split("\n").map(x=>x.trim()).filter(Boolean);save();}});
+ const d=el("details",{class:"c",open:c._open!==false},
+  el("summary",{},c.title||"كورس جديد"),
+  field("عنوان الكورس",c,"title"),
+  field("وصف قصير",c,"desc","textarea",{rows:2}),
+  el("label",{},"عناوين الدروس (كل درس في سطر)",lessons),
+  el("h3",{},"أسئلة الكويز ("+(c.quiz||[]).length+")"),
+  (c.quiz||[]).map((_,qi)=>qBlock(c,qi)),
+  el("button",{onclick:()=>{c.quiz.push({q:"",o:["","","",""],a:0,e:""});save();render();}},"إضافة سؤال"),
+  " ",
+  el("button",{class:"del",onclick:()=>{if(confirm("حذف هذا الكورس؟")){S.courses.splice(ci,1);save();render();}}},"حذف الكورس"));
+ d.ontoggle=()=>{c._open=d.open;};
+ return d;
+}
+function render(){
+ const s=S.site,site=$("#site");site.textContent="";
+ site.append(
+  field("اسم المنصة",s,"name"),
+  field("عنوان الصفحة (يظهر في نتائج قوقل)",s,"title"),
+  field("وصف الموقع (يظهر تحت العنوان في قوقل)",s,"description","textarea",{rows:2}),
+  field("رابط موقعك الأساسي (مثال: https://mysite.com/)",s,"baseUrl"),
+  field("رابط قناة تيليجرام (اختياري)",s,"telegram"));
+ const box=$("#courses");box.textContent="";
+ S.courses.forEach((c,i)=>box.append(cBlock(c,i)));
+}
+function validate(){
+ const bad=[];
+ S.courses.forEach(c=>{
+  if(!c.title)bad.push("كورس بدون عنوان");
+  (c.quiz||[]).forEach((q,i)=>{if(!q.q||q.o.some(x=>!x))bad.push((c.title||"كورس")+": السؤال "+(i+1)+" ناقص");});
+ });
+ return bad;
+}
+function clean(){
+ return {site:S.site,courses:S.courses.map(c=>({id:c.id,title:c.title,desc:c.desc||"",lessons:c.lessons||[],quiz:c.quiz||[]}))};
+}
+$("#dl").onclick=()=>{
+ const bad=validate();
+ if(bad.length&&!confirm("يوجد نقص:\n"+bad.join("\n")+"\nهل تريد التنزيل رغم ذلك؟"))return;
+ const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(clean(),null,1)],{type:"application/json"})),download:"courses.json"});
+ document.body.append(a);a.click();a.remove();
+};
+$("#addc").onclick=()=>{S.courses.push({id:"c"+Date.now(),title:"",desc:"",lessons:[],quiz:[]});save();render();};
+$("#imp").onclick=()=>$("#file").click();
+$("#file").onchange=async e=>{
+ try{S=JSON.parse(await e.target.files[0].text());S.site=S.site||{};S.courses=S.courses||[];save();render();}
+ catch(x){alert("الملف غير صالح");}
+};
+async function fromServer(){
+ try{const r=await fetch("courses.json",{cache:"no-cache"});S=await r.json();S.courses=S.courses||[];save();render();}
+ catch(e){alert("تعذر تحميل courses.json. شغّل اللوحة من استضافتك أو استورد الملف يدوياً.");}
+}
+$("#reload").onclick=()=>{if(confirm("سيتم استبدال المسودة بالنسخة المنشورة. متابعة؟"))fromServer();};
+
+(async function init(){
+ let d=null;
+ try{d=JSON.parse(localStorage.getItem("courses-draft"));}catch(e){}
+ if(d&&d.courses){S=d;render();$("#st").textContent="تم تحميل مسودتك المحفوظة";}
+ else{await fromServer();if(!S.courses.length)render();}
+})();
+</script>
+</body>
+</html>
