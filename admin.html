@@ -41,20 +41,16 @@ details.c>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
   <span id="st"></span>
   <input type="file" id="file" accept=".json,application/json" hidden>
  </div>
-
  <h2>إعدادات الموقع</h2>
  <div id="site"></div>
-
  <h2>الكورسات</h2>
  <div id="courses"></div>
  <button class="main" id="addc">إضافة كورس</button>
  <p class="muted">المسودة تُحفظ تلقائياً في هذا المتصفح فقط. لا يتغير الموقع المنشور إلا بعد رفع الملف.</p>
 </div>
-
 <script>
 const $=s=>document.querySelector(s);
 let S={site:{name:"",title:"",description:"",baseUrl:"",telegram:""},courses:[]};
-
 function save(){
  try{localStorage.setItem("courses-draft",JSON.stringify(S));$("#st").textContent="تم حفظ المسودة";}
  catch(e){$("#st").textContent="تعذر حفظ المسودة في المتصفح";}
@@ -136,7 +132,6 @@ async function fromServer(){
  catch(e){alert("تعذر تحميل courses.json. شغّل اللوحة من استضافتك أو استورد الملف يدوياً.");}
 }
 $("#reload").onclick=()=>{if(confirm("سيتم استبدال المسودة بالنسخة المنشورة. متابعة؟"))fromServer();};
-
 (async function init(){
  let d=null;
  try{d=JSON.parse(localStorage.getItem("courses-draft"));}catch(e){}
