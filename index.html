@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكاديمية عثمان | كورسات الفيزياء الجامعية والكويزات التفاعلية</title>
+<meta name="description" content="أكاديمية عثمان تقدم شروحات مبسطة لمقررات الفيزياء الجامعية، مع دروس منظمة وكويزات تفاعلية وتصحيح فوري.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://othmansuraih.github.io/othman-academy/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="أكاديمية عثمان | كورسات الفيزياء الجامعية">
+<meta property="og:description" content="أكاديمية عثمان تقدم شروحات مبسطة لمقررات الفيزياء الجامعية، مع دروس منظمة وكويزات تفاعلية وتصحيح فوري.">
+<meta property="og:url" content="https://othmansuraih.github.io/othman-academy/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json" id="ld">
+{
+ "@context":"https://schema.org",
+ "@graph":[
+  {"@type":"WebSite","name":"أكاديمية عثمان","url":"https://othmansuraih.github.io/othman-academy/","inLanguage":"ar"},
+  {"@type":"ItemList","itemListElement":[
+   {"@type":"ListItem","position":1,"item":{"@type":"Course","name":"الميكانيكا: الحركة والقوى","description":"الحركة في بعد واحد وبعدين، قوانين نيوتن، الشغل والطاقة.","provider":{"@type":"Organization","name":"أكاديمية عثمان"}}},
+   {"@type":"ListItem","position":2,"item":{"@type":"Course","name":"الكهرباء والمغناطيسية","description":"قانون كولوم، المجال الكهربائي، الدوائر، المغناطيسية.","provider":{"@type":"Organization","name":"أكاديمية عثمان"}}},
+   {"@type":"ListItem","position":3,"item":{"@type":"Course","name":"الحرارة والديناميكا الحرارية","description":"درجة الحرارة، الحرارة النوعية، قوانين الديناميكا الحرارية.","provider":{"@type":"Organization","name":"أكاديمية عثمان"}}}
+  ]}
+ ]
+}
+</script>
+<style>
+:root{
+ --paper:#f3f6f8;--grid:#d9e3ea;--ink:#16243a;--muted:#52627a;--signal:#0b6e99;--signal-ink:#fff;
+ --ok:#1b7f4b;--okbg:#e2f4ea;--bad:#b3261e;--badbg:#fbe5e3;--card:#fff;--line:#b9c8d4;
+ color-scheme:light;
+}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){
+ :root{--paper:#0f1a28;--grid:#1b2b3d;--ink:#e6eef6;--muted:#9fb2c6;--signal:#58b8e6;--signal-ink:#08202e;
+ --ok:#6fd49b;--okbg:#12311f;--bad:#ff8f86;--badbg:#3a1815;--card:#15243a;--line:#2f4660;color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;color:var(--ink);line-height:1.8;
+ background-color:var(--paper);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:28px 28px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.site{padding:14px 0;border-bottom:2px solid var(--ink);background:var(--paper)}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.1rem}
+nav a{margin-inline-start:18px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--signal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.hero{padding:56px 0 40px}
+h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.35;margin:0 0 16px;max-width:18ch}
+.hero p{max-width:56ch;font-size:1.1rem;color:var(--muted);margin:0 0 24px}
+.btn{display:inline-block;font:inherit;font-weight:700;background:var(--signal);color:var(--signal-ink);border:2px solid var(--ink);
+ padding:10px 22px;border-radius:4px;cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+section{padding:36px 0}
+h2{font-size:1.7rem;margin:0 0 20px;border-inline-start:6px solid var(--signal);padding-inline-start:12px}
+.courses{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+article.course{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:20px;display:flex;flex-direction:column}
+article.course h3{margin:0 0 6px;font-size:1.25rem}
+article.course p{margin:0 0 10px;color:var(--muted)}
+article.course ul{margin:0 0 16px;padding-inline-start:20px;flex:1}
+.meta{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+#quiz{scroll-margin-top:10px}
+.qbox{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:22px;min-height:260px}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.95rem;margin-bottom:10px}
+.bar{height:8px;background:var(--grid);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--signal);width:0;transition:width .3s}
+.qtext{font-size:1.2rem;font-weight:500;margin:0 0 14px}
+.opts{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.opt{width:100%;text-align:start;font:inherit;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:4px;padding:10px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--signal)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:10px 14px;border-radius:4px;border-inline-start:5px solid var(--signal);background:var(--paper)}
+.score{font-size:2.4rem;font-weight:700;margin:4px 0}
+footer{border-top:2px solid var(--ink);padding:24px 0;margin-top:30px;color:var(--muted);background:var(--paper)}
+.faq details{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:10px 14px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="site">
+ <div class="wrap">
+  <div class="brand">أكاديمية عثمان</div>
+  <nav aria-label="التنقل الرئيسي"><a href="#courses">الكورسات</a><a href="#quiz">الكويز</a><a href="#faq">أسئلة شائعة</a></nav>
+ </div>
+</header>
+
+<main>
+ <div class="hero wrap">
+  <h1>افهم الفيزياء العامة، ثم اختبر نفسك فوراً</h1>
+  <p>شرح مبسّط بالعربي لمقررات الفيزياء الجامعية، مع كويزات بتصحيح فوري وتفسير لكل إجابة. مناسبة لطلاب جامعة القصيم وبقية الجامعات.</p>
+  <a class="btn" href="#courses">تصفّح الكورسات</a>
+  <a class="btn ghost" href="#quiz" data-start="first">جرّب كويز مجاني</a>
+  <a class="btn ghost" id="tg" href="#" rel="noopener" style="display:none">انضم للقناة على تيليجرام</a>
+ </div>
+
+ <section id="courses" class="wrap" aria-labelledby="h-courses">
+  <h2 id="h-courses">الكورسات المتاحة</h2>
+  <div class="courses" id="courseList"></div>
+ </section>
+
+ <section id="quiz" class="wrap" aria-labelledby="h-quiz">
+  <h2 id="h-quiz">الكويز</h2>
+  <div class="qbox" id="qbox" aria-live="polite">
+   <p>اختر كورساً من الأعلى وابدأ الكويز.</p>
+  </div>
+ </section>
+
+ <section id="faq" class="wrap faq" aria-labelledby="h-faq">
+  <h2 id="h-faq">أسئلة شائعة</h2>
+  <details><summary>هل الكويزات مناسبة لطلاب الجامعة؟</summary><p>نعم، الأسئلة مبنية على مفردات مقررات الفيزياء العامة في الجامعات.</p></details>
+  <details><summary>هل يظهر تصحيح لكل سؤال؟</summary><p>نعم، بعد كل إجابة يظهر الجواب الصحيح مع تفسير مختصر.</p></details>
+  <details><summary>كيف أشترك في الكورس كاملاً؟</summary><p>استبدل هذا النص برابط الاشتراك أو التواصل الخاص بك.</p></details>
+ </section>
+</main>
+
+<footer><div class="wrap" id="foot">© أكاديمية عثمان. جميع الحقوق محفوظة.</div></footer>
+
+<script>
+let QUIZZES={};
+async function load(){
+ const list=document.getElementById("courseList");
+ let d;
+ try{const r=await fetch("courses.json",{cache:"no-cache"});d=await r.json();}
+ catch(e){list.textContent="تعذر تحميل الكورسات. تأكد من رفع ملف courses.json بجانب الصفحة.";return;}
+ apply(d);
+}
+function card(c){
+ const a=document.createElement("article");a.className="course";
+ const h=document.createElement("h3");h.textContent=c.title;
+ const m=document.createElement("div");m.className="meta";m.textContent=(c.lessons||[]).length+" درس · "+(c.quiz||[]).length+" سؤال";
+ const p=document.createElement("p");p.textContent=c.desc||"";
+ const ul=document.createElement("ul");
+ (c.lessons||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});
+ const b=document.createElement("button");b.className="btn";b.textContent="ابدأ الكويز";b.dataset.start=c.id;
+ if(!(c.quiz||[]).length)b.disabled=true;
+ a.append(h,m,p,ul,b);return a;
+}
+function apply(d){
+ const s=d.site||{},cs=d.courses||[];
+ if(s.name){document.querySelector(".brand").textContent=s.name;document.getElementById("foot").textContent="© "+s.name+". جميع الحقوق محفوظة.";}
+ if(s.title){document.title=s.title;}
+ if(s.description){document.querySelector("meta[name=description]").content=s.description;}
+ if(s.baseUrl){document.querySelector("link[rel=canonical]").href=s.baseUrl;document.querySelector("meta[property='og:url']").content=s.baseUrl;}
+ if(s.telegram){const t=document.getElementById("tg");t.href=s.telegram;t.style.display="inline-block";}
+ const list=document.getElementById("courseList");list.textContent="";
+ QUIZZES={};
+ cs.forEach(c=>{QUIZZES[c.id]={title:c.title,qs:c.quiz||[]};list.appendChild(card(c));});
+ const org={"@type":"Organization","name":s.name||""};
+ if(s.baseUrl)org.sameAs=s.baseUrl;
+ document.getElementById("ld").textContent=JSON.stringify({"@context":"https://schema.org","@graph":[
+  {"@type":"WebSite","name":s.name||"","url":s.baseUrl||"","inLanguage":"ar"},
+  {"@type":"ItemList","itemListElement":cs.map((c,i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"Course","name":c.title,"description":c.desc||"","provider":org}}))}]});
+}
+const box=document.getElementById("qbox");
+let cur,i,score,locked;
+function start(id){cur=QUIZZES[id];i=0;score=0;render();document.getElementById("quiz").scrollIntoView();}
+function render(){
+ locked=false;
+ if(i>=cur.qs.length){
+  const pct=Math.round(score/cur.qs.length*100);
+  box.innerHTML=`<h3>${cur.title}</h3><div class="score">${score} / ${cur.qs.length}</div><p>${pct>=70?"نتيجة ممتازة، تابع بقية الدروس.":"راجع الشرح ثم أعد المحاولة."}</p><button class="btn" id="again">أعد الكويز</button>`;
+  document.getElementById("again").onclick=()=>start(Object.keys(QUIZZES).find(k=>QUIZZES[k]===cur));
+  return;
+ }
+ const q=cur.qs[i];
+ box.innerHTML=`<div class="qtop"><span>${cur.title}</span><span>السؤال ${i+1} من ${cur.qs.length}</span></div>
+ <div class="bar"><i style="width:${i/cur.qs.length*100}%"></i></div>
+ <p class="qtext"></p><ul class="opts"></ul><div id="fb"></div>`;
+ box.querySelector(".qtext").textContent=q.q;
+ const ul=box.querySelector(".opts");
+ q.o.forEach((t,n)=>{const li=document.createElement("li");const b=document.createElement("button");
+  b.className="opt";b.textContent=t;b.onclick=()=>pick(n);li.appendChild(b);ul.appendChild(li);});
+}
+function pick(n){
+ if(locked)return;locked=true;
+ const q=cur.qs[i],btns=box.querySelectorAll(".opt");
+ btns.forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add("ok");});
+ if(n===q.a)score++;else btns[n].classList.add("no");
+ const fb=document.getElementById("fb");
+ fb.innerHTML=`<div class="fb"><strong>${n===q.a?"إجابة صحيحة.":"إجابة خاطئة."}</strong> <span></span></div><p><button class="btn" id="next">${i===cur.qs.length-1?"عرض النتيجة":"السؤال التالي"}</button></p>`;
+ fb.querySelector("span").textContent=q.e;
+ const nx=document.getElementById("next");nx.onclick=()=>{i++;render();};nx.focus();
+}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-start]");if(!el)return;e.preventDefault();let id=el.dataset.start;if(id==="first")id=Object.keys(QUIZZES)[0];if(QUIZZES[id])start(id);});
+load();
+</script>
+</body>
+</html>
