@@ -121,9 +121,7 @@ function card(c){
  const ul=document.createElement("ul");
   if(c.id==="c1797856596323")ul.className="english-lessons";
   (c.lessons||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});
- const b=document.createElement("button");b.className="btn";b.textContent="ابدأ الكويز";b.dataset.start=c.id;
- if(!(c.quiz||[]).length)b.disabled=true;
- a.append(h,m,p,ul,b);
+ a.append(h,m,p,ul);
  if(c.freeTelegram){const links=document.createElement("div");links.className="course-links";const t=document.createElement("a");t.href=c.freeTelegram;t.target="_blank";t.rel="noopener noreferrer";t.textContent="قناة/قروب تيليجرام المجاني";links.appendChild(t);a.appendChild(links);}
  return a;
 }
