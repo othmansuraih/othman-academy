@@ -126,6 +126,8 @@ function card(c){
   if(c.id==="c1797856596323")ul.className="english-lessons";
   (c.lessons||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});
  a.append(h,m,p,ul);
+ const slugs={"mech":"classical-mechanics-1","heat":"general-physics-2","c1797856596323":"differential-equations","c1797856841539":"general-physics-1"};
+ if(slugs[c.id]){const detail=document.createElement("a");detail.href="courses/"+slugs[c.id]+".html";detail.textContent="تفاصيل الدورة";detail.setAttribute("aria-label","تفاصيل دورة "+c.title);detail.style.cssText="display:inline-block;margin-top:12px;font-weight:700;color:var(--signal)";a.appendChild(detail);}
  if(c.freeTelegram){const links=document.createElement("div");links.className="course-links";const t=document.createElement("a");t.href=c.freeTelegram;t.target="_blank";t.rel="noopener noreferrer";t.textContent="قناة/قروب تيليجرام المجاني";links.appendChild(t);a.appendChild(links);}
  return a;
 }
