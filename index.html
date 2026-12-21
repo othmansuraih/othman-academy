@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أكاديمية عثمان | كورسات الفيزياء الجامعية والكويزات التفاعلية</title>
-<meta name="description" content="بوابتك للاحتراف في الفيزياء، الميكانيكا التقليدية، والمعادلات التفاضلية نقدم لك شروحات متخصصة بأسلوب واضح وتطبيقي لنأخذ بيدك نحو الفهم العميق والتفوق">
+<title>أكاديمية عثمان | شرح الفيزياء الجامعية والميكانيكا والمعادلات التفاضلية</title>
+<meta name="description" content="شروحات جامعية في الفيزياء العامة 1 و2، الميكانيكا التقليدية، والمعادلات التفاضلية، مع ملازم وكويزات ومناقشات تساعدك على الفهم والاستعداد للاختبارات.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://othmansuraih.github.io/othman-academy/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="أكاديمية عثمان">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:title" content="أكاديمية عثمان | كورسات الفيزياء الجامعية">
-<meta property="og:description" content="بوابتك للاحتراف في الفيزياء، الميكانيكا التقليدية، والمعادلات التفاضلية نقدم لك شروحات متخصصة بأسلوب واضح وتطبيقي لنأخذ بيدك نحو الفهم العميق والتفوق">
+<meta property="og:title" content="أكاديمية عثمان | شرح الفيزياء الجامعية والميكانيكا والمعادلات التفاضلية">
+<meta property="og:description" content="شروحات جامعية في الفيزياء العامة 1 و2، الميكانيكا التقليدية، والمعادلات التفاضلية، مع ملازم وكويزات ومناقشات تساعدك على الفهم والاستعداد للاختبارات.">
 <meta property="og:url" content="https://othmansuraih.github.io/othman-academy/">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="أكاديمية عثمان | شرح الفيزياء الجامعية والميكانيكا والمعادلات التفاضلية">
+<meta name="twitter:description" content="شروحات جامعية في الفيزياء العامة 1 و2، الميكانيكا التقليدية، والمعادلات التفاضلية، مع ملازم وكويزات ومناقشات تساعدك على الفهم والاستعداد للاختبارات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -20,12 +23,9 @@
 {
  "@context":"https://schema.org",
  "@graph":[
-  {"@type":"WebSite","name":"أكاديمية عثمان","url":"https://othmansuraih.github.io/othman-academy/","inLanguage":"ar"},
-  {"@type":"ItemList","itemListElement":[
-   {"@type":"ListItem","position":1,"item":{"@type":"Course","name":"الميكانيكا: الحركة والقوى","description":"الحركة في بعد واحد وبعدين، قوانين نيوتن، الشغل والطاقة.","provider":{"@type":"Organization","name":"أكاديمية عثمان"}}},
-   {"@type":"ListItem","position":2,"item":{"@type":"Course","name":"الكهرباء والمغناطيسية","description":"قانون كولوم، المجال الكهربائي، الدوائر، المغناطيسية.","provider":{"@type":"Organization","name":"أكاديمية عثمان"}}},
-   {"@type":"ListItem","position":3,"item":{"@type":"Course","name":"الحرارة والديناميكا الحرارية","description":"درجة الحرارة، الحرارة النوعية، قوانين الديناميكا الحرارية.","provider":{"@type":"Organization","name":"أكاديمية عثمان"}}}
-  ]}
+  {"@type":"Organization","@id":"https://othmansuraih.github.io/othman-academy/#organization","name":"أكاديمية عثمان","url":"https://othmansuraih.github.io/othman-academy/","sameAs":["https://t.me/Othman_Academy_edu"]},
+  {"@type":"WebSite","@id":"https://othmansuraih.github.io/othman-academy/#website","name":"أكاديمية عثمان","url":"https://othmansuraih.github.io/othman-academy/","inLanguage":"ar","publisher":{"@id":"https://othmansuraih.github.io/othman-academy/#organization"}},
+  {"@type":"ItemList","name":"الكورسات الجامعية في أكاديمية عثمان","itemListElement":[]}
  ]
 }
 </script>
@@ -96,6 +96,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;margin-top:30px;color:var
 </header>
 <main>
  <div class="hero wrap">
+  <h1>شرح الفيزياء الجامعية والمعادلات التفاضلية بأسلوب واضح وتطبيقي</h1>
   <p>بوابتك للاحتراف في الفيزياء، الميكانيكا التقليدية، والمعادلات التفاضلية نقدم لك شروحات متخصصة بأسلوب واضح وتطبيقي لنأخذ بيدك نحو الفهم العميق والتفوق</p>
   <a class="btn" href="#courses">تصفّح الكورسات</a>
   <a class="btn ghost" id="tg" href="#" rel="noopener" style="display:none">انضم للقناة على تيليجرام</a>
@@ -140,11 +141,12 @@ function apply(d){
  QUIZZES={};
  cs.forEach(c=>{QUIZZES[c.id]={title:c.title,qs:c.quiz||[]};list.appendChild(card(c));});
 
- const org={"@type":"Organization","name":s.name||""};
- if(s.baseUrl)org.sameAs=s.baseUrl;
+ const base=s.baseUrl||"https://othmansuraih.github.io/othman-academy/";
+ const org={"@type":"Organization","@id":base+"#organization","name":s.name||"أكاديمية عثمان","url":base,"sameAs":[s.telegram||"https://t.me/Othman_Academy_edu"]};
  document.getElementById("ld").textContent=JSON.stringify({"@context":"https://schema.org","@graph":[
-  {"@type":"WebSite","name":s.name||"","url":s.baseUrl||"","inLanguage":"ar"},
-  {"@type":"ItemList","itemListElement":cs.map((c,i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"Course","name":c.title,"description":c.desc||"","provider":org}}))}]});
+  org,
+  {"@type":"WebSite","@id":base+"#website","name":s.name||"أكاديمية عثمان","url":base,"inLanguage":"ar","publisher":{"@id":base+"#organization"}},
+  {"@type":"ItemList","name":"الكورسات الجامعية في أكاديمية عثمان","itemListElement":cs.map((c,i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"Course","name":c.title,"description":c.desc||"","provider":{"@id":base+"#organization"}}}))}]});
 }
 const box=document.getElementById("qbox");
 let cur,i,score,locked;
