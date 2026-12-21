@@ -33,7 +33,7 @@ details.c>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 <body>
 <div class="wrap">
  <h1>لوحة تحكم أكاديمية عثمان</h1>
- <p class="hint">عدّل الكورسات والكويزات هنا، ثم نزّل ملف <b>courses.json</b> وارفعه إلى استضافتك مكان الملف القديم. تظهر التعديلات في الموقع بعد الرفع مباشرة.</p>
+ <p class="hint">عدّل الكورسات والكويزات وارفع الصور من جهازك مباشرة. بعد الانتهاء نزّل ملف <b>courses.json</b> وارفعه إلى المستودع مكان الملف القديم.</p>
  <div class="bar">
   <button class="main" id="dl">تنزيل courses.json</button>
   <button id="imp">استيراد ملف</button>
@@ -64,6 +64,43 @@ function field(label,obj,key,tag="input",extra={}){
  const i=el(tag,{value:obj[key]||"",oninput:()=>{obj[key]=i.value;save();},...extra});
  return el("label",{},label,i);
 }
+
+function imageUpload(label,obj,key,maxWidth=1200){
+ const wrap=el("div",{class:"upload-wrap"});
+ const title=el("label",{},label);
+ const picker=el("input",{type:"file",accept:"image/*"});
+ const preview=el("img",{class:"upload-preview",alt:label});
+ const status=el("p",{class:"hint"});
+ const clear=el("button",{type:"button",class:"del",onclick:()=>{obj[key]="";preview.removeAttribute("src");status.textContent="تم حذف الصورة من المسودة";save();}});
+ if(obj[key])preview.src=obj[key];
+ preview.style.cssText="display:block;max-width:220px;max-height:150px;object-fit:contain;margin-top:8px;border:1px solid var(--line);";
+ picker.onchange=()=>{
+  const file=picker.files&&picker.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert("اختر ملف صورة فقط");picker.value="";return;}
+  if(file.size>12*1024*1024){alert("حجم الصورة كبير. اختر صورة أقل من 12 ميجابايت.");picker.value="";return;}
+  status.textContent="جارٍ تجهيز الصورة...";
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const scale=Math.min(1,maxWidth/img.width,1000/img.height);
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+    const ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    const data=canvas.toDataURL("image/jpeg",0.78);
+    if(data.length>650000){status.textContent="الصورة ما زالت كبيرة؛ اختر صورة أصغر.";return;}
+    obj[key]=data;preview.src=data;save();
+    status.textContent="تم رفع الصورة إلى المسودة. ستُضمّن في ملف courses.json عند تنزيله.";
+   };
+   img.onerror=()=>{status.textContent="تعذر قراءة الصورة.";};
+   img.src=reader.result;
+  };
+  reader.onerror=()=>{status.textContent="تعذرت قراءة الملف.";};
+  reader.readAsDataURL(file);
+ };
+ title.append(picker);wrap.append(title,preview,status,clear);return wrap;
+}
+
 function qBlock(c,qi){
  const q=c.quiz[qi];
  const opts=q.o.map((t,k)=>{
@@ -84,7 +121,7 @@ function cBlock(c,ci){
   el("summary",{},c.title||"كورس جديد"),
   field("عنوان الكورس",c,"title"),
   field("وصف قصير",c,"desc","textarea",{rows:2}),
-  field("رابط صورة الكورس (رابط صورة مباشر)",c,"image"),
+  imageUpload("صورة الكورس (اختر الصورة من جهازك)",c,"image",1200),
   field("رابط قناة/قروب تيليجرام المجاني للكورس",c,"freeTelegram"),
   el("label",{},"عناوين الدروس (كل درس في سطر)",lessons),
   el("h3",{},"أسئلة الكويز ("+(c.quiz||[]).length+")"),
@@ -103,7 +140,7 @@ function render(){
   field("وصف الموقع (يظهر تحت العنوان في قوقل)",s,"description","textarea",{rows:2}),
   field("رابط موقعك الأساسي (مثال: https://mysite.com/)",s,"baseUrl"),
   field("رابط قناة تيليجرام العامة للموقع (اختياري)",s,"telegram"),
-  field("رابط شعار الأكاديمية (رابط صورة مباشر)",s,"logo"));
+  imageUpload("شعار الأكاديمية (اختر الصورة من جهازك)",s,"logo",600));
  const box=$("#courses");box.textContent="";
  S.courses.forEach((c,i)=>box.append(cBlock(c,i)));
 }
