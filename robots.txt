@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://othmansuraih.github.io/othman-academy/sitemap.xml
