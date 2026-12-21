@@ -132,18 +132,22 @@ async function load(){
 }
 function card(c){
  const a=document.createElement("article");a.className="course";
- if(c.image){const im=document.createElement("img");im.className="cover";im.src=c.image;im.alt="صورة "+c.title;im.loading="lazy";a.appendChild(im);}\n const h=document.createElement("h3");h.textContent=c.title;
+ if(c.image){const im=document.createElement("img");im.className="cover";im.src=c.image;im.alt="صورة "+c.title;im.loading="lazy";a.appendChild(im);}
+ const h=document.createElement("h3");h.textContent=c.title;
  const m=document.createElement("div");m.className="meta";m.textContent=(c.lessons||[]).length+" درس · "+(c.quiz||[]).length+" سؤال";
  const p=document.createElement("p");p.textContent=c.desc||"";
  const ul=document.createElement("ul");
  (c.lessons||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});
  const b=document.createElement("button");b.className="btn";b.textContent="ابدأ الكويز";b.dataset.start=c.id;
  if(!(c.quiz||[]).length)b.disabled=true;
- a.append(h,m,p,ul,b);\n if(c.freeTelegram){const links=document.createElement("div");links.className="course-links";const t=document.createElement("a");t.href=c.freeTelegram;t.target="_blank";t.rel="noopener noreferrer";t.textContent="قناة/قروب تيليجرام المجاني";links.appendChild(t);a.appendChild(links);}\n return a;
+ a.append(h,m,p,ul,b);
+ if(c.freeTelegram){const links=document.createElement("div");links.className="course-links";const t=document.createElement("a");t.href=c.freeTelegram;t.target="_blank";t.rel="noopener noreferrer";t.textContent="قناة/قروب تيليجرام المجاني";links.appendChild(t);a.appendChild(links);}
+ return a;
 }
 function apply(d){
  const s=d.site||{},cs=d.courses||[];
- if(s.name){document.querySelector(".brand").textContent=s.name;document.getElementById("foot").textContent="© "+s.name+". جميع الحقوق محفوظة.";}\n if(s.logo){const brand=document.querySelector(".brand");const logo=document.createElement("img");logo.src=s.logo;logo.alt="شعار "+(s.name||"الأكاديمية");brand.prepend(logo);}
+ if(s.name){document.querySelector(".brand").textContent=s.name;document.getElementById("foot").textContent="© "+s.name+". جميع الحقوق محفوظة.";}
+ if(s.logo){const brand=document.querySelector(".brand");const logo=document.createElement("img");logo.src=s.logo;logo.alt="شعار "+(s.name||"الأكاديمية");brand.prepend(logo);}
  if(s.title){document.title=s.title;}
  if(s.description){document.querySelector("meta[name=description]").content=s.description;}
  if(s.baseUrl){document.querySelector("link[rel=canonical]").href=s.baseUrl;document.querySelector("meta[property='og:url']").content=s.baseUrl;}
