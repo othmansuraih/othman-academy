@@ -50,7 +50,7 @@ details.c>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 </div>
 <script>
 const $=s=>document.querySelector(s);
-let S={site:{name:"",title:"",description:"",baseUrl:"",telegram:""},courses:[]};
+let S={site:{name:"",title:"",description:"",baseUrl:"",telegram:"",logo:""},courses:[]};
 function save(){
  try{localStorage.setItem("courses-draft",JSON.stringify(S));$("#st").textContent="تم حفظ المسودة";}
  catch(e){$("#st").textContent="تعذر حفظ المسودة في المتصفح";}
@@ -83,7 +83,7 @@ function cBlock(c,ci){
  const d=el("details",{class:"c",open:c._open!==false},
   el("summary",{},c.title||"كورس جديد"),
   field("عنوان الكورس",c,"title"),
-  field("وصف قصير",c,"desc","textarea",{rows:2}),
+  field("وصف قصير",c,"desc","textarea",{rows:2}),\n  field("رابط صورة الكورس (رابط صورة مباشر)",c,"image"),\n  field("رابط قناة/قروب تيليجرام المجاني للكورس",c,"freeTelegram"),
   el("label",{},"عناوين الدروس (كل درس في سطر)",lessons),
   el("h3",{},"أسئلة الكويز ("+(c.quiz||[]).length+")"),
   (c.quiz||[]).map((_,qi)=>qBlock(c,qi)),
@@ -100,7 +100,7 @@ function render(){
   field("عنوان الصفحة (يظهر في نتائج قوقل)",s,"title"),
   field("وصف الموقع (يظهر تحت العنوان في قوقل)",s,"description","textarea",{rows:2}),
   field("رابط موقعك الأساسي (مثال: https://mysite.com/)",s,"baseUrl"),
-  field("رابط قناة تيليجرام (اختياري)",s,"telegram"));
+  field("رابط قناة تيليجرام العامة للموقع (اختياري)",s,"telegram"),\n  field("رابط شعار الأكاديمية (رابط صورة مباشر)",s,"logo"));
  const box=$("#courses");box.textContent="";
  S.courses.forEach((c,i)=>box.append(cBlock(c,i)));
 }
@@ -113,7 +113,7 @@ function validate(){
  return bad;
 }
 function clean(){
- return {site:S.site,courses:S.courses.map(c=>({id:c.id,title:c.title,desc:c.desc||"",lessons:c.lessons||[],quiz:c.quiz||[]}))};
+ return {site:S.site,courses:S.courses.map(c=>({id:c.id,title:c.title,desc:c.desc||"",image:c.image||"",freeTelegram:c.freeTelegram||"",lessons:c.lessons||[],quiz:c.quiz||[]}))};
 }
 $("#dl").onclick=()=>{
  const bad=validate();
