@@ -83,8 +83,6 @@ article.course ul{margin:0 0 16px;padding-inline-start:20px;flex:1}
 .fb{margin-top:14px;padding:10px 14px;border-radius:4px;border-inline-start:5px solid var(--signal);background:var(--paper)}
 .score{font-size:2.4rem;font-weight:700;margin:4px 0}
 footer{border-top:2px solid var(--ink);padding:24px 0;margin-top:30px;color:var(--muted);background:var(--paper)}
-.faq details{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:10px 14px;margin-bottom:10px}
-.faq summary{cursor:pointer;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -92,7 +90,7 @@ footer{border-top:2px solid var(--ink);padding:24px 0;margin-top:30px;color:var(
 <header class="site">
  <div class="wrap">
   <div class="brand">أكاديمية عثمان</div>
-  <nav aria-label="التنقل الرئيسي"><a href="#courses">الكورسات</a><a href="#quiz">الكويز</a><a href="#faq">أسئلة شائعة</a></nav>
+  <nav aria-label="التنقل الرئيسي"><a href="#courses">الكورسات</a><a href="#quiz">الكويز المجاني</a></nav>
  </div>
 </header>
 <main>
@@ -100,7 +98,7 @@ footer{border-top:2px solid var(--ink);padding:24px 0;margin-top:30px;color:var(
   <h1>افهم الفيزياء العامة، ثم اختبر نفسك فوراً</h1>
   <p>شرح مبسّط بالعربي لمقررات الفيزياء الجامعية، مع كويزات بتصحيح فوري وتفسير لكل إجابة. مناسبة لطلاب جامعة القصيم وبقية الجامعات.</p>
   <a class="btn" href="#courses">تصفّح الكورسات</a>
-  <a class="btn ghost" href="#quiz" data-start="first">جرّب كويز مجاني</a>
+  <a class="btn ghost" href="#quiz" data-start="free">جرّب كويز مجاني</a>
   <a class="btn ghost" id="tg" href="#" rel="noopener" style="display:none">انضم للقناة على تيليجرام</a>
  </div>
  <section id="courses" class="wrap" aria-labelledby="h-courses">
@@ -112,12 +110,6 @@ footer{border-top:2px solid var(--ink);padding:24px 0;margin-top:30px;color:var(
   <div class="qbox" id="qbox" aria-live="polite">
    <p>اختر كورساً من الأعلى وابدأ الكويز.</p>
   </div>
- </section>
- <section id="faq" class="wrap faq" aria-labelledby="h-faq">
-  <h2 id="h-faq">أسئلة شائعة</h2>
-  <details><summary>هل الكويزات مناسبة لطلاب الجامعة؟</summary><p>نعم، الأسئلة مبنية على مفردات مقررات الفيزياء العامة في الجامعات.</p></details>
-  <details><summary>هل يظهر تصحيح لكل سؤال؟</summary><p>نعم، بعد كل إجابة يظهر الجواب الصحيح مع تفسير مختصر.</p></details>
-  <details><summary>كيف أشترك في الكورس كاملاً؟</summary><p>استبدل هذا النص برابط الاشتراك أو التواصل الخاص بك.</p></details>
  </section>
 </main>
 <footer><div class="wrap" id="foot">© أكاديمية عثمان. جميع الحقوق محفوظة.</div></footer>
@@ -155,6 +147,13 @@ function apply(d){
  const list=document.getElementById("courseList");list.textContent="";
  QUIZZES={};
  cs.forEach(c=>{QUIZZES[c.id]={title:c.title,qs:c.quiz||[]};list.appendChild(card(c));});
+ QUIZZES.free={title:"الكويز المجاني | أساسيات الفيزياء",qs:[
+  {q:"ما وحدة قياس الإزاحة في النظام الدولي؟",o:["المتر","الثانية","المتر/ثانية","الكيلوغرام"],a:0,e:"الإزاحة كمية طول، ووحدتها في النظام الدولي هي المتر."},
+  {q:"إذا قطع جسم 20 مترًا خلال 4 ثوانٍ بسرعة ثابتة، فما سرعته؟",o:["4 م/ث","5 م/ث","16 م/ث","24 م/ث"],a:1,e:"السرعة = المسافة ÷ الزمن = 20 ÷ 4 = 5 م/ث."},
+  {q:"أيّ مما يأتي يُعد كمية متجهة؟",o:["الكتلة","الزمن","الإزاحة","درجة الحرارة"],a:2,e:"الإزاحة لها مقدار واتجاه، لذلك فهي كمية متجهة."},
+  {q:"عند سقوط جسم سقوطًا حرًا قرب سطح الأرض، ما اتجاه تسارعه؟",o:["إلى أعلى","إلى أسفل","يتغير باستمرار","يساوي صفرًا"],a:1,e:"يكون تسارع الجاذبية الأرضية إلى أسفل، نحو مركز الأرض."},
+  {q:"ما العلاقة الصحيحة بين القوة المحصلة والكتلة والتسارع وفق قانون نيوتن الثاني؟",o:["القوة = الكتلة × التسارع","القوة = الكتلة ÷ التسارع","القوة = التسارع ÷ الكتلة","القوة = الكتلة + التسارع"],a:0,e:"ينص قانون نيوتن الثاني على أن محصلة القوى تساوي الكتلة مضروبة في التسارع."}
+ ]};
  const org={"@type":"Organization","name":s.name||""};
  if(s.baseUrl)org.sameAs=s.baseUrl;
  document.getElementById("ld").textContent=JSON.stringify({"@context":"https://schema.org","@graph":[
@@ -191,7 +190,7 @@ function pick(n){
  fb.querySelector("span").textContent=q.e;
  const nx=document.getElementById("next");nx.onclick=()=>{i++;render();};nx.focus();
 }
-document.addEventListener("click",e=>{const el=e.target.closest("[data-start]");if(!el)return;e.preventDefault();let id=el.dataset.start;if(id==="first")id=Object.keys(QUIZZES)[0];if(QUIZZES[id])start(id);});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-start]");if(!el)return;e.preventDefault();let id=el.dataset.start;if(QUIZZES[id])start(id);});
 load();
 </script>
 </body>
