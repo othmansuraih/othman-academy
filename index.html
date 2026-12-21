@@ -49,7 +49,7 @@ body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;co
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 header.site{padding:14px 0;border-bottom:2px solid var(--ink);background:var(--paper)}
 header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:1.1rem}
+.brand{font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:10px}.brand img{width:48px;height:48px;object-fit:contain;border-radius:4px}
 nav a{margin-inline-start:18px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
 nav a:hover,nav a:focus-visible{border-color:var(--signal)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
@@ -64,7 +64,7 @@ section{padding:36px 0}
 h2{font-size:1.7rem;margin:0 0 20px;border-inline-start:6px solid var(--signal);padding-inline-start:12px}
 .courses{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
 article.course{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:20px;display:flex;flex-direction:column}
-article.course h3{margin:0 0 6px;font-size:1.25rem}
+article.course h3{margin:0 0 6px;font-size:1.25rem}article.course .cover{width:100%;height:170px;object-fit:cover;border:1px solid var(--line);margin-bottom:12px}article.course .course-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}article.course .course-links a{font-weight:700;color:var(--signal)}
 article.course p{margin:0 0 10px;color:var(--muted)}
 article.course ul{margin:0 0 16px;padding-inline-start:20px;flex:1}
 .meta{font-size:.9rem;color:var(--muted);margin-bottom:12px}
@@ -132,18 +132,18 @@ async function load(){
 }
 function card(c){
  const a=document.createElement("article");a.className="course";
- const h=document.createElement("h3");h.textContent=c.title;
+ if(c.image){const im=document.createElement("img");im.className="cover";im.src=c.image;im.alt="صورة "+c.title;im.loading="lazy";a.appendChild(im);}\n const h=document.createElement("h3");h.textContent=c.title;
  const m=document.createElement("div");m.className="meta";m.textContent=(c.lessons||[]).length+" درس · "+(c.quiz||[]).length+" سؤال";
  const p=document.createElement("p");p.textContent=c.desc||"";
  const ul=document.createElement("ul");
  (c.lessons||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});
  const b=document.createElement("button");b.className="btn";b.textContent="ابدأ الكويز";b.dataset.start=c.id;
  if(!(c.quiz||[]).length)b.disabled=true;
- a.append(h,m,p,ul,b);return a;
+ a.append(h,m,p,ul,b);\n if(c.freeTelegram){const links=document.createElement("div");links.className="course-links";const t=document.createElement("a");t.href=c.freeTelegram;t.target="_blank";t.rel="noopener noreferrer";t.textContent="قناة/قروب تيليجرام المجاني";links.appendChild(t);a.appendChild(links);}\n return a;
 }
 function apply(d){
  const s=d.site||{},cs=d.courses||[];
- if(s.name){document.querySelector(".brand").textContent=s.name;document.getElementById("foot").textContent="© "+s.name+". جميع الحقوق محفوظة.";}
+ if(s.name){document.querySelector(".brand").textContent=s.name;document.getElementById("foot").textContent="© "+s.name+". جميع الحقوق محفوظة.";}\n if(s.logo){const brand=document.querySelector(".brand");const logo=document.createElement("img");logo.src=s.logo;logo.alt="شعار "+(s.name||"الأكاديمية");brand.prepend(logo);}
  if(s.title){document.title=s.title;}
  if(s.description){document.querySelector("meta[name=description]").content=s.description;}
  if(s.baseUrl){document.querySelector("link[rel=canonical]").href=s.baseUrl;document.querySelector("meta[property='og:url']").content=s.baseUrl;}
