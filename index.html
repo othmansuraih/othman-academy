@@ -123,12 +123,12 @@ function card(c){
  const a=document.createElement("article");a.className="course";
  if(c.image){const im=document.createElement("img");im.className="cover";im.src=c.image;im.alt="صورة "+c.title;im.loading="lazy";a.appendChild(im);}
  const h=document.createElement("h3");h.textContent=c.title;
- const m=document.createElement("div");m.className="meta";m.textContent=(c.lessons||[]).length+" درس · "+(c.quiz||[]).length+" سؤال";
+
  const p=document.createElement("p");p.textContent=c.desc||"";
  const ul=document.createElement("ul");
   if(c.id==="c1797856596323")ul.className="english-lessons";
   (c.lessons||[]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li);});
- a.append(h,m,p,ul);
+ a.append(h,p,ul);
  if(c.freeTelegram){const links=document.createElement("div");links.className="course-links";const t=document.createElement("a");t.href=c.freeTelegram;t.target="_blank";t.rel="noopener noreferrer";t.textContent="قناة/قروب تيليجرام المجاني";links.appendChild(t);a.appendChild(links);}
  return a;
 }
