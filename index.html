@@ -110,13 +110,29 @@ footer{border-top:1px solid var(--line);padding:24px 0;margin-top:30px;color:var
  </section>
 </main>
 <footer><div class="wrap" id="foot">© أكاديمية عثمان. جميع الحقوق محفوظة.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 let QUIZZES={};
 async function load(){
  const list=document.getElementById("courseList");
- let d;
- try{const r=await fetch("courses.json",{cache:"no-cache"});d=await r.json();}
- catch(e){list.textContent="تعذر تحميل الكورسات. تأكد من رفع ملف courses.json بجانب الصفحة.";return;}
+ let d={site:{telegram:"https://t.me/Othman_Academy_edu"},courses:[]};
+ try{
+  const r=await fetch("courses.json",{cache:"no-cache"});
+  if(r.ok)d=await r.json();
+ }catch(e){}
+ try{
+  const client=window.supabase.createClient("https://vfiznrgmelmguszftnll.supabase.co","sb_publishable_RS90zqopT2S8SKZnhwKL2w_uwQI1_cv");
+  const [{data:rows,error},{data:settings,error:settingsError}]=await Promise.all([
+   client.from("courses").select("*").order("sort_order",{ascending:true}),
+   client.from("site_settings").select("settings").eq("id","main").maybeSingle()
+  ]);
+  if(!error&&!settingsError&&rows&&rows.length){
+   d.courses=rows.map(r=>({id:r.id,title:r.title,desc:r.description||"",image:r.image_url||"",freeTelegram:r.free_telegram||"",lessons:r.lessons||[],quiz:r.quiz||[]}));
+   if(settings&&settings.settings)d.site=settings.settings;
+  }
+ }catch(e){}
+ if(d.site&&d.site.telegram==="https://t.me/httpstmeOthman_Academy_edu")d.site.telegram="https://t.me/Othman_Academy_edu";
+ if(!d.courses||!d.courses.length){list.textContent="لا توجد كورسات منشورة حالياً.";return;}
  apply(d);
 }
 function card(c){
