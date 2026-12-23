@@ -29,13 +29,25 @@ details.c>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 .opt input:not([type=radio]){margin:0}
 #st{font-size:.9rem;color:var(--muted)}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body:not(.auth) .bar,body:not(.auth) #site,body:not(.auth) #courses,body:not(.auth) #addc,body:not(.auth) .wrap>h2,body:not(.auth) .wrap>p.muted{display:none!important}
+#login{background:var(--card);border:2px solid var(--line);padding:16px;border-radius:8px;margin:16px 0}
+#login input{max-width:420px}
+</style>
 </head>
 <body>
 <div class="wrap">
  <h1>لوحة تحكم أكاديمية عثمان</h1>
- <p class="hint">عدّل الكورسات والكويزات وارفع الصور من جهازك مباشرة. بعد الانتهاء نزّل ملف <b>courses.json</b> وارفعه إلى المستودع مكان الملف القديم.</p>
+ <p class="hint">إدارة الكورسات والدروس والصور مباشرة من قاعدة البيانات.</p>
+ <section id="login"><h2>تسجيل دخول الإدارة</h2>
+ <label>البريد الإلكتروني<input id="adminEmail" type="email" value="Osuraih@gmail.com" autocomplete="email"></label>
+ <button class="main" id="sendLogin">إرسال رابط الدخول</button>
+ <p class="hint">سيصلك رابط تحقق إلى بريد الإدارة؛ لا تحتاج إلى كلمة مرور.</p></section>
  <div class="bar">
-  <button class="main" id="dl">تنزيل courses.json</button>
+  <button class="main" id="saveDb">حفظ التعديلات في الموقع</button>
+  <button id="dl">تنزيل نسخة احتياطية</button>
+  <button id="logout">تسجيل الخروج</button>
   <button id="imp">استيراد ملف</button>
   <button id="reload">تحميل النسخة المنشورة</button>
   <span id="st"></span>
@@ -167,16 +179,69 @@ $("#file").onchange=async e=>{
  try{S=JSON.parse(await e.target.files[0].text());S.site=S.site||{};S.courses=S.courses||[];save();render();}
  catch(x){alert("الملف غير صالح");}
 };
-async function fromServer(){
- try{const r=await fetch("courses.json",{cache:"no-cache"});S=await r.json();S.courses=S.courses||[];save();render();}
- catch(e){alert("تعذر تحميل courses.json. شغّل اللوحة من استضافتك أو استورد الملف يدوياً.");}
+const SUPABASE_URL="https://vfiznrgmelmguszftnll.supabase.co";
+const SUPABASE_KEY="sb_publishable_RS90zqopT2S8SKZnhwKL2w_uwQI1_cv";
+const ADMIN_EMAIL="osuraih@gmail.com";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+async function uploadToStorage(value,id){
+ if(!value||!value.startsWith("data:image/"))return value||"";
+ const blob=await (await fetch(value)).blob();
+ const path=id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+".jpg";
+ const {error}=await sb.storage.from("course-images").upload(path,blob,{upsert:true,contentType:blob.type||"image/jpeg"});
+ if(error)throw error;
+ return sb.storage.from("course-images").getPublicUrl(path).data.publicUrl;
 }
-$("#reload").onclick=()=>{if(confirm("سيتم استبدال المسودة بالنسخة المنشورة. متابعة؟"))fromServer();};
+async function saveCloud(){
+ if(!currentUser||currentUser.email.toLowerCase()!==ADMIN_EMAIL)throw new Error("حساب الإدارة غير مصرح له");
+ const rows=[];
+ for(let i=0;i<S.courses.length;i++){
+  const c=S.courses[i];
+  rows.push({id:c.id,title:c.title||"",description:c.desc||"",image_url:await uploadToStorage(c.image,c.id),
+   free_telegram:c.freeTelegram||"",lessons:c.lessons||[],quiz:c.quiz||[],sort_order:i});
+ }
+ if(rows.length){const {error}=await sb.from("courses").upsert(rows,{onConflict:"id"});if(error)throw error;}
+ const {data:old,error:readError}=await sb.from("courses").select("id");if(readError)throw readError;
+ const keep=new Set(rows.map(r=>r.id)),remove=(old||[]).map(r=>r.id).filter(id=>!keep.has(id));
+ if(remove.length){const {error}=await sb.from("courses").delete().in("id",remove);if(error)throw error;}
+ const {error:se}=await sb.from("site_settings").upsert({id:"main",settings:S.site},{onConflict:"id"});if(se)throw se;
+ S.courses=rows.map(r=>({id:r.id,title:r.title,desc:r.description,image:r.image_url,freeTelegram:r.free_telegram,lessons:r.lessons,quiz:r.quiz}));
+ save();render();$("#st").textContent="تم حفظ التعديلات في الموقع بنجاح.";
+}
+async function fromServer(){
+ const {data:rows,error}=await sb.from("courses").select("*").order("sort_order",{ascending:true});
+ if(error)throw error;
+ const {data:setting,error:se}=await sb.from("site_settings").select("settings").eq("id","main").maybeSingle();if(se)throw se;
+ if(rows&&rows.length){
+  S.courses=rows.map(r=>({id:r.id,title:r.title,desc:r.description||"",image:r.image_url||"",freeTelegram:r.free_telegram||"",lessons:r.lessons||[],quiz:r.quiz||[]}));
+  if(setting&&setting.settings)S.site=setting.settings;
+  render();save();$("#st").textContent="تم تحميل "+rows.length+" كورسات من قاعدة البيانات.";return;
+ }
+ const r=await fetch("courses.json",{cache:"no-store"});if(!r.ok)throw new Error("تعذر تحميل الكورسات القديمة");
+ S=await r.json();S.courses=S.courses||[];
+ if(S.site&&S.site.telegram==="https://t.me/httpstmeOthman_Academy_edu")S.site.telegram="https://t.me/Othman_Academy_edu";
+ await saveCloud();
+}
+async function enterAdmin(user){
+ if(!user||!user.email||user.email.toLowerCase()!==ADMIN_EMAIL){await sb.auth.signOut();alert("هذا البريد غير مصرح له.");return;}
+ currentUser=user;$("#login").hidden=true;document.body.classList.add("auth");
+ try{await fromServer();}catch(e){$("#st").textContent="تعذر التحميل: "+e.message;}
+}
+$("#sendLogin").onclick=async()=>{
+ const email=$("#adminEmail").value.trim().toLowerCase();
+ if(email!==ADMIN_EMAIL){alert("استخدم بريد الإدارة المعتمد.");return;}
+ $("#st").textContent="جارٍ إرسال رابط الدخول...";
+ const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});
+ $("#st").textContent=error?"تعذر الإرسال: "+error.message:"أُرسل رابط الدخول إلى بريدك. افتحه من هذا الجهاز.";
+};
+$("#saveDb").onclick=async()=>{try{$("#st").textContent="جارٍ حفظ الكورسات والصور...";await saveCloud();}catch(e){$("#st").textContent="فشل الحفظ: "+e.message;}};
+$("#logout").onclick=async()=>{await sb.auth.signOut();currentUser=null;document.body.classList.remove("auth");$("#login").hidden=false;};
+$("#reload").onclick=()=>{if(confirm("سيتم استبدال التعديلات الحالية ببيانات قاعدة البيانات. متابعة؟"))fromServer().catch(e=>$("#st").textContent=e.message);};
+$("#dl").onclick=()=>{const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(clean(),null,2)],{type:"application/json"})),download:"courses-backup.json"});document.body.append(a);a.click();a.remove();};
 (async function init(){
- let d=null;
- try{d=JSON.parse(localStorage.getItem("courses-draft"));}catch(e){}
- if(d&&d.courses){S=d;render();$("#st").textContent="تم تحميل مسودتك المحفوظة";}
- else{await fromServer();if(!S.courses.length)render();}
+ const {data:{session}}=await sb.auth.getSession();
+ if(session)await enterAdmin(session.user);
+ sb.auth.onAuthStateChange((event,session)=>{if(session&&(!currentUser||currentUser.id!==session.user.id))enterAdmin(session.user);});
 })();
 </script>
 </body>
