@@ -29,7 +29,15 @@ details.c>summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 .opt input:not([type=radio]){margin:0}
 #st{font-size:.9rem;color:var(--muted)}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';"></script>
+<script type="module">
+(async()=>{
+ const sources=["https://esm.sh/@supabase/supabase-js@2","https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"];
+ let lastError;
+ for(const source of sources){try{window.supabase=await import(source);window.dispatchEvent(new Event("supabase-library-ready"));return;}catch(error){lastError=error;}}
+ window.supabaseLoadError=lastError||new Error("تعذر تحميل مكتبة Supabase");
+ window.dispatchEvent(new Event("supabase-library-failed"));
+})();
+</script>
 <style>
 body:not(.auth) .bar,body:not(.auth) #site,body:not(.auth) #courses,body:not(.auth) #addc,body:not(.auth) .wrap>h2,body:not(.auth) .wrap>p.muted{display:none!important}
 #login{background:var(--card);border:2px solid var(--line);padding:16px;border-radius:8px;margin:16px 0}
@@ -184,8 +192,12 @@ const SUPABASE_URL="https://vfiznrgmelmguszftnll.supabase.co";
 const SUPABASE_KEY="sb_publishable_RS90zqopT2S8SKZnhwKL2w_uwQI1_cv";
 const ADMIN_EMAIL="osuraih@gmail.com";
 let sb=null;
-try{if(!window.supabase)throw new Error("لم يتم تحميل مكتبة Supabase");sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}
-catch(e){$("#loginStatus").textContent="تعذر تشغيل تسجيل الدخول: "+e.message;}
+const supabaseLibraryReady=new Promise(resolve=>{
+ if(window.supabase){resolve(true);return;}
+ window.addEventListener("supabase-library-ready",()=>resolve(true),{once:true});
+ window.addEventListener("supabase-library-failed",()=>resolve(false),{once:true});
+ setTimeout(()=>resolve(false),12000);
+});
 let currentUser=null;
 async function uploadToStorage(value,id){
  if(!value||!value.startsWith("data:image/"))return value||"";
@@ -248,7 +260,14 @@ $("#logout").onclick=async()=>{await sb.auth.signOut();currentUser=null;document
 $("#reload").onclick=()=>{if(confirm("سيتم استبدال التعديلات الحالية ببيانات قاعدة البيانات. متابعة؟"))fromServer().catch(e=>$("#st").textContent=e.message);};
 $("#dl").onclick=()=>{const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(clean(),null,2)],{type:"application/json"})),download:"courses-backup.json"});document.body.append(a);a.click();a.remove();};
 (async function init(){
- if(!sb)return;
+ const loaded=await supabaseLibraryReady;
+ if(!loaded||!window.supabase){
+  const reason=window.supabaseLoadError&&window.supabaseLoadError.message;
+  $("#loginStatus").textContent="تعذر تحميل مكتبة Supabase. "+(reason||"تحقق من اتصال الإنترنت أو جرّب شبكة مختلفة.");
+  return;
+ }
+ try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}
+ catch(e){$("#loginStatus").textContent="تعذر تشغيل مكتبة Supabase: "+e.message;return;}
  const {data:{session}}=await sb.auth.getSession();
  if(session)await enterAdmin(session.user);
  sb.auth.onAuthStateChange((event,session)=>{if(session&&(!currentUser||currentUser.id!==session.user.id))enterAdmin(session.user);});
