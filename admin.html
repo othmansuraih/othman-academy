@@ -42,7 +42,8 @@ body:not(.auth) .bar,body:not(.auth) #site,body:not(.auth) #courses,body:not(.au
  <p class="hint">إدارة الكورسات والدروس والصور مباشرة من قاعدة البيانات.</p>
  <section id="login"><h2>تسجيل دخول الإدارة</h2>
  <label>البريد الإلكتروني<input id="adminEmail" type="email" value="Osuraih@gmail.com" autocomplete="email"></label>
- <button class="main" id="sendLogin">إرسال رابط الدخول</button>
+ <button class="main" id="sendLogin" type="button">إرسال رابط الدخول</button>
+ <p id="loginStatus" class="hint" role="status" aria-live="polite"></p>
  <p class="hint">سيصلك رابط تحقق إلى بريد الإدارة؛ لا تحتاج إلى كلمة مرور.</p></section>
  <div class="bar">
   <button class="main" id="saveDb">حفظ التعديلات في الموقع</button>
@@ -229,10 +230,15 @@ async function enterAdmin(user){
 }
 $("#sendLogin").onclick=async()=>{
  const email=$("#adminEmail").value.trim().toLowerCase();
- if(email!==ADMIN_EMAIL){alert("استخدم بريد الإدارة المعتمد.");return;}
- $("#st").textContent="جارٍ إرسال رابط الدخول...";
- const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});
- $("#st").textContent=error?"تعذر الإرسال: "+error.message:"أُرسل رابط الدخول إلى بريدك. افتحه من هذا الجهاز.";
+ const status=$("#loginStatus");
+ if(email!==ADMIN_EMAIL){status.textContent="استخدم بريد الإدارة المعتمد.";return;}
+ $("#sendLogin").disabled=true;
+ status.textContent="جارٍ إرسال رابط الدخول...";
+ try{
+  const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});
+  status.textContent=error?"تعذر الإرسال: "+error.message:"تم إرسال رابط الدخول. افحص بريدك الوارد ومجلد الرسائل غير المرغوب فيها.";
+ }catch(e){status.textContent="حدث خطأ أثناء الإرسال: "+(e.message||"حاول مرة أخرى.");}
+ finally{$("#sendLogin").disabled=false;}
 };
 $("#saveDb").onclick=async()=>{try{$("#st").textContent="جارٍ حفظ الكورسات والصور...";await saveCloud();}catch(e){$("#st").textContent="فشل الحفظ: "+e.message;}};
 $("#logout").onclick=async()=>{await sb.auth.signOut();currentUser=null;document.body.classList.remove("auth");$("#login").hidden=false;};
