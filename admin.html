@@ -183,7 +183,9 @@ $("#file").onchange=async e=>{
 const SUPABASE_URL="https://vfiznrgmelmguszftnll.supabase.co";
 const SUPABASE_KEY="sb_publishable_RS90zqopT2S8SKZnhwKL2w_uwQI1_cv";
 const ADMIN_EMAIL="osuraih@gmail.com";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let sb=null;
+try{if(!window.supabase)throw new Error("لم يتم تحميل مكتبة Supabase");sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}
+catch(e){$("#loginStatus").textContent="تعذر تشغيل تسجيل الدخول: "+e.message;}
 let currentUser=null;
 async function uploadToStorage(value,id){
  if(!value||!value.startsWith("data:image/"))return value||"";
@@ -235,6 +237,7 @@ $("#sendLogin").onclick=async()=>{
  $("#sendLogin").disabled=true;
  status.textContent="جارٍ إرسال رابط الدخول...";
  try{
+  if(!sb)throw new Error("مكتبة تسجيل الدخول لم تُحمّل. جرّب شبكة أخرى أو أوقف مانع المحتوى.");
   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0]}});
   status.textContent=error?"تعذر الإرسال: "+error.message:"تم إرسال رابط الدخول. افحص بريدك الوارد ومجلد الرسائل غير المرغوب فيها.";
  }catch(e){status.textContent="حدث خطأ أثناء الإرسال: "+(e.message||"حاول مرة أخرى.");}
@@ -245,6 +248,7 @@ $("#logout").onclick=async()=>{await sb.auth.signOut();currentUser=null;document
 $("#reload").onclick=()=>{if(confirm("سيتم استبدال التعديلات الحالية ببيانات قاعدة البيانات. متابعة؟"))fromServer().catch(e=>$("#st").textContent=e.message);};
 $("#dl").onclick=()=>{const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(clean(),null,2)],{type:"application/json"})),download:"courses-backup.json"});document.body.append(a);a.click();a.remove();};
 (async function init(){
+ if(!sb)return;
  const {data:{session}}=await sb.auth.getSession();
  if(session)await enterAdmin(session.user);
  sb.auth.onAuthStateChange((event,session)=>{if(session&&(!currentUser||currentUser.id!==session.user.id))enterAdmin(session.user);});
